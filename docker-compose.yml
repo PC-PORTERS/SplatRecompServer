@@ -13,6 +13,8 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgres://splatrecomp:changeme@127.0.0.1:5432/splatrecomp?sslmode=disable}
       MIN_TAG: ${MIN_TAG:-}
       LATEST_TAG: ${LATEST_TAG:-}
+      ACCEPT_DEV: ${ACCEPT_DEV:-}
+      ACCEPT_ALL: ${ACCEPT_ALL:-}
       FILL_TIMEOUT: ${FILL_TIMEOUT:-90}
       DEBUG: ${DEBUG:-0}
   postgres:

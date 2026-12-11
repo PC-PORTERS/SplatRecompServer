@@ -22,18 +22,21 @@ const (
 )
 
 type Auth struct {
-	Keys    *AuthSvc.Service
-	Station string
-	Port    int
-	Secure  []byte
-	MinTag  string
-	Latest  string
-	IpRate  *Limit.Limiter
-	PidRate *Limit.Limiter
+	Keys      *AuthSvc.Service
+	Station   string
+	Port      int
+	Secure    []byte
+	MinTag    string
+	AcceptDev bool
+	AcceptAll bool
+	Latest    string
+	IpRate    *Limit.Limiter
+	PidRate   *Limit.Limiter
 }
 
-func NewAuth(Keys *AuthSvc.Service, Station string, Port int, Secure []byte, MinTag string, Latest string) *Auth {
+func NewAuth(Keys *AuthSvc.Service, Station string, Port int, Secure []byte, MinTag string, Latest string, AcceptDev bool, AcceptAll bool) *Auth {
 	return &Auth{Keys: Keys, Station: Station, Port: Port, Secure: Secure, MinTag: MinTag, Latest: Latest,
+		AcceptDev: AcceptDev, AcceptAll: AcceptAll,
 		IpRate: Limit.New(60, 60, nil), PidRate: Limit.New(20, 60, nil)}
 }
 
@@ -198,7 +201,7 @@ func (Value *Auth) Check(Conn *Rmc.Conn, In *NexStream.Reader, Out *NexStream.Wr
 	if Err := In.Err; Err != nil {
 		return Err
 	}
-	Ok, Detail := Version.Check(Tag, Value.MinTag, Value.Latest)
+	Ok, Detail := Version.Check(Tag, Value.MinTag, Value.Latest, Value.AcceptDev, Value.AcceptAll)
 	Out.U32(Rmc.Ok)
 	Out.Bool(Ok)
 	Out.Text(Detail)

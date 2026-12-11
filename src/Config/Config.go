@@ -14,6 +14,8 @@ type Config struct {
 	DatabaseUrl string
 	MinTag      string
 	LatestTag   string
+	AcceptDev   bool
+	AcceptAll   bool
 	FillTimeout float64
 	Debug       bool
 }
@@ -24,6 +26,11 @@ type Error struct {
 
 func (Value *Error) Error() string {
 	return Value.Message
+}
+
+func EnvBool(Key string) bool {
+	Text := strings.ToLower(strings.TrimSpace(os.Getenv(Key)))
+	return Text == "1" || Text == "true" || Text == "yes"
 }
 
 func Getenv(Key string, Fallback string) string {
@@ -59,8 +66,9 @@ func Load() (Config, error) {
 		}
 		Result.FillTimeout = Fill
 	}
-	DebugText := strings.ToLower(strings.TrimSpace(os.Getenv("DEBUG")))
-	Result.Debug = DebugText == "1" || DebugText == "true" || DebugText == "yes"
+	Result.Debug = EnvBool("DEBUG")
+	Result.AcceptDev = EnvBool("ACCEPT_DEV")
+	Result.AcceptAll = EnvBool("ACCEPT_ALL")
 	if Result.DatabaseUrl == "" {
 		return Result, &Error{Message: "DATABASE_URL empty"}
 	}
@@ -85,6 +93,6 @@ func (Value Config) StationHost() string {
 
 func (Value Config) Describe() string {
 	return fmt.Sprintf(
-		"listen=%s advertise=%s udp=%d min_tag=%s latest_tag=%s fill=%.0f debug=%t",
-		Value.Listen, Value.StationHost(), Value.UdpPort, Value.MinTag, Value.LatestTag, Value.FillTimeout, Value.Debug)
+		"listen=%s advertise=%s udp=%d min_tag=%s latest_tag=%s accept_dev=%t accept_all=%t fill=%.0f debug=%t",
+		Value.Listen, Value.StationHost(), Value.UdpPort, Value.MinTag, Value.LatestTag, Value.AcceptDev, Value.AcceptAll, Value.FillTimeout, Value.Debug)
 }

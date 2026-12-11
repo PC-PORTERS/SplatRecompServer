@@ -86,7 +86,7 @@ func Start(Opts Options) (*Server, error) {
 	if Host != "" {
 		Station = fmt.Sprintf("prudps:/address=%s;port=%d;CID=1;PID=%d;sid=2;stream=10;type=2", Host, Opts.Cfg.UdpPort, SecurePid)
 	}
-	Backend := NewAuth(Opts.Keys, Station, Opts.Cfg.UdpPort, Secure, Opts.Cfg.MinTag, Opts.Cfg.LatestTag)
+	Backend := NewAuth(Opts.Keys, Station, Opts.Cfg.UdpPort, Secure, Opts.Cfg.MinTag, Opts.Cfg.LatestTag, Opts.Cfg.AcceptDev, Opts.Cfg.AcceptAll)
 	Send := Out.Send
 	Conn, Err := ListenUdp(Opts.Cfg.Listen, Opts.Cfg.UdpPort)
 	if Err != nil {
