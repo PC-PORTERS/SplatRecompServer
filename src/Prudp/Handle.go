@@ -56,6 +56,7 @@ func (Value *Client) Handle(Pack *Packet) error {
 		return errors.New("bad sig")
 	}
 	Value.Seen = time.Now()
+	Value.PingAt = Value.Seen.Add(PingGap)
 	if Pack.Flags&FlagMultiAck != 0 {
 		return Value.Multi(Pack)
 	}

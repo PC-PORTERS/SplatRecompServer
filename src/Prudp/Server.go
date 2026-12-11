@@ -20,7 +20,7 @@ const (
 	ServerMinor = 4
 	PingGap     = 30 * time.Second
 	ResendGap   = time.Second
-	ResendMax   = 10
+	ResendMax   = 60
 	DropGap     = 5 * time.Second
 	TicketAge   = 60 * time.Minute
 )
@@ -177,7 +177,7 @@ func (Value *Server) Read() {
 
 func (Value *Server) Sweep() {
 	defer Value.Wait.Done()
-	Tick := time.NewTicker(5 * time.Second)
+	Tick := time.NewTicker(time.Second)
 	defer Tick.Stop()
 	for {
 		select {
