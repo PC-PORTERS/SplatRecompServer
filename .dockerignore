@@ -1,0 +1,11 @@
+bin/
+build/
+out/
+.git/
+.vs/
+.vscode/
+.idea/
+.env
+.env.local
+*.log
+*.log.*

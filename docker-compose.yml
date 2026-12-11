@@ -1,0 +1,37 @@
+services:
+  splatrecomp:
+    build: .
+    restart: unless-stopped
+    network_mode: host
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      LISTEN: ${LISTEN:-0.0.0.0}
+      UDP_PORT: ${UDP_PORT:-60000}
+      ADVERTISE: ${ADVERTISE:-}
+      DATABASE_URL: ${DATABASE_URL:-postgres://splatrecomp:changeme@127.0.0.1:5432/splatrecomp?sslmode=disable}
+      MIN_TAG: ${MIN_TAG:-}
+      LATEST_TAG: ${LATEST_TAG:-}
+      FILL_TIMEOUT: ${FILL_TIMEOUT:-90}
+      DEBUG: ${DEBUG:-0}
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: ${DB_NAME:-splatrecomp}
+      POSTGRES_USER: ${DB_USER:-splatrecomp}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  pgdata:

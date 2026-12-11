@@ -1,0 +1,13 @@
+splatrecomp
+splatrecomp.exe
+bin/
+build/
+out/
+.env
+.env.local
+*.log
+*.log.*
+.vs/
+.vscode/
+.idea/
+.DS_Store
